@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Praetor — Luxury web design studio. High-end, animated websites for brands and companies." />
+  <meta name="theme-color" content="#07070a" />
+
+  <meta property="og:title" content="PRAETOR — Luxury Web Design" />
+  <meta property="og:description" content="High-end, animated websites for companies. Contact via Instagram or Fiverr." />
+
+  <title>PRAETOR — Luxury Web Design Studio</title>
+
+  <style>
+    :root{
+      --bg: #06060a;
+      --bg2:#0b0b12;
+      --text:#f2f2f6;
+      --muted: rgba(242,242,246,.72);
+      --muted2: rgba(242,242,246,.55);
+      --gold: #d6b36b;
+      --gold2:#f1d28e;
+      --shadow: 0 24px 80px rgba(0,0,0,.55);
+      --radius: 18px;
+      --radius2: 26px;
+      --max: 1140px;
+    }
+
+    *{ box-sizing: border-box; }
+    html, body{ height: 100%; }
+    body{
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 20% 10%, rgba(214,179,107,.12), transparent 55%),
+                  radial-gradient(900px 700px at 80% 20%, rgba(241,210,142,.10), transparent 55%),
+                  radial-gradient(900px 700px at 40% 90%, rgba(122,92,255,.08), transparent 55%),
+                  linear-gradient(180deg, var(--bg) 0%, var(--bg2) 60%, #050509 100%);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    a{ color: inherit; text-decoration: none; }
+    button{ font: inherit; }
+
+    .noise{
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      opacity: .07;
+      mix-blend-mode: overlay;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.65'/%3E%3C/svg%3E");
+      animation: noiseShift 10s linear infinite;
+    }
+    @keyframes noiseShift{
+      0%{ transform: translate3d(0,0,0); }
+      100%{ transform: translate3d(-6%, 3%, 0); }
+    }
+
+    .orbs{
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .orb{
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: .14;
+      background: radial-gradient(circle at 30% 30%, var(--gold2), transparent 60%);
+      animation: floaty 12s ease-in-out infinite;
+    }
+    .orb:nth-child(1){ left: -200px; top: -180px; animation-delay: -2s; }
+    .orb:nth-child(2){ right: -240px; top: 120px; opacity: .10; animation-delay: -6s; transform: scale(1.1); }
+    .orb:nth-child(3){ left: 20%; bottom: -260px; opacity: .08; animation-delay: -9s; transform: scale(1.2); }
+    @keyframes floaty{
+      0%,100%{ transform: translate3d(0,0,0) scale(1); }
+      50%{ transform: translate3d(0,-26px,0) scale(1.03); }
+    }
+
+    .container{
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(6,6,10,.78), rgba(6,6,10,.52));
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+
+    .nav{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0;
+    }
+
+    /* TEXT-ONLY BRAND (no logo) */
+    .brand{
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 180px;
+    }
+    .brand strong{
+      letter-spacing: .22em;
+      font-weight: 800;
+      font-size: 12px;
+      color: rgba(242,242,246,.92);
+      text-transform: uppercase;
+    }
+    .brand span{
+      font-size: 12px;
+      color: rgba(242,242,246,.55);
+      letter-spacing: .02em;
+    }
+
+    .navlinks{
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .navlinks a{
+      font-size: 13px;
+      color: rgba(242,242,246,.82);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 10px 10px;
+      border-radius: 999px;
+      transition: transform .25s ease, background .25s ease, color .25s ease;
+    }
+    .navlinks a:hover{
+      background: rgba(255,255,255,.05);
+      transform: translateY(-1px);
+      color: rgba(242,242,246,1);
+    }
+
+    .navcta{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 180px;
+      justify-content: flex-end;
+    }
+
+    .btn{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 999px;
+      padding: 10px 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      color: rgba(242,242,246,.92);
+      cursor: pointer;
+      transition: transform .25s ease, background .25s ease, border-color .25s ease;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.06);
+      border-color: rgba(214,179,107,.28);
+    }
+    .btn.gold{
+      background: linear-gradient(180deg, rgba(214,179,107,.20), rgba(214,179,107,.10));
+      border-color: rgba(214,179,107,.45);
+      box-shadow: 0 18px 48px rgba(214,179,107,.12);
+    }
+    .btn.gold:hover{
+      border-color: rgba(241,210,142,.72);
+      background: linear-gradient(180deg, rgba(241,210,142,.22), rgba(214,179,107,.10));
+    }
+
+    .icon{ width: 16px; height: 16px; display: inline-block; }
+
+    .hero{
+      padding: 86px 0 28px;
+      position: relative;
+    }
+    .hero-grid{
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .kicker{
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(214,179,107,.22);
+      color: rgba(242,242,246,.86);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+    .dot{
+      width: 7px; height: 7px; border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, var(--gold2), var(--gold));
+      box-shadow: 0 0 0 4px rgba(214,179,107,.14);
+    }
+
+    h1{
+      margin: 18px 0 12px;
+      font-size: clamp(34px, 4.3vw, 58px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    h1 .goldtext{
+      background: linear-gradient(90deg, var(--gold2), var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead{
+      margin: 0 0 22px;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    .hero-actions{
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .mini{
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--muted2);
+      font-size: 13px;
+    }
+    .mini strong{ color: rgba(242,242,246,.84); font-weight: 600; }
+
+    .showcase{
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+      min-height: 360px;
+    }
+    .showcase::before{
+      content:"";
+      position: absolute;
+      inset: -120px;
+      background:
+        radial-gradient(closest-side at 30% 30%, rgba(241,210,142,.24), transparent 60%),
+        radial-gradient(closest-side at 70% 40%, rgba(214,179,107,.18), transparent 60%),
+        radial-gradient(closest-side at 50% 85%, rgba(120,92,255,.14), transparent 60%);
+      filter: blur(10px);
+      animation: sheen 10s ease-in-out infinite;
+      opacity: .9;
+    }
+    @keyframes sheen{
+      0%,100%{ transform: translate3d(-1.5%, 0, 0) scale(1); }
+      50%{ transform: translate3d(2.5%, -1%, 0) scale(1.03); }
+    }
+    .showcase-inner{
+      position: relative;
+      padding: 22px;
+      height: 100%;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+    .badge{
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      width: fit-content;
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: rgba(6,6,10,.55);
+      border: 1px solid rgba(214,179,107,.22);
+      color: rgba(242,242,246,.86);
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .badge .spark{
+      width: 16px; height: 16px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, rgba(241,210,142,.35), rgba(214,179,107,.14));
+      border: 1px solid rgba(214,179,107,.30);
+      box-shadow: 0 14px 34px rgba(214,179,107,.12);
+    }
+
+    .statgrid{
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .stat{
+      padding: 14px 12px;
+      border-radius: 16px;
+      background: rgba(6,6,10,.45);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .stat b{
+      display: block;
+      font-size: 18px;
+      margin-bottom: 4px;
+      color: rgba(242,242,246,.95);
+    }
+    .stat span{
+      color: var(--muted2);
+      font-size: 12px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    section{ padding: 70px 0; position: relative; }
+
+    .section-head{
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .section-head h2{ margin: 0; font-size: 26px; letter-spacing: -0.01em; }
+    .section-head p{
+      margin: 0;
+      color: var(--muted);
+      max-width: 62ch;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .divider{
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(214,179,107,.35), transparent);
+      margin: 10px 0 0;
+      opacity: .8;
+    }
+
+    .grid{ display: grid; gap: 14px; }
+    .grid.cols-3{ grid-template-columns: repeat(3, 1fr); }
+    .grid.cols-2{ grid-template-columns: repeat(2, 1fr); }
+
+    .card{
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      overflow: hidden;
+      box-shadow: 0 16px 54px rgba(0,0,0,.30);
+    }
+
+    .service{ padding: 18px; }
+    .service .top{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .pill{
+      font-size: 12px;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(214,179,107,.22);
+      background: rgba(6,6,10,.45);
+      color: rgba(242,242,246,.82);
+    }
+    .service h3{ margin: 0 0 8px; font-size: 18px; }
+    .service p{ margin: 0; color: var(--muted); line-height: 1.65; font-size: 14px; }
+
+    .work-card{ position: relative; padding: 0; }
+    .work-cover{
+      height: 180px;
+      background:
+        radial-gradient(700px 260px at 30% 30%, rgba(241,210,142,.26), transparent 60%),
+        radial-gradient(520px 240px at 70% 50%, rgba(214,179,107,.20), transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      position: relative;
+      overflow: hidden;
+    }
+    .work-cover::after{
+      content:"";
+      position: absolute;
+      inset: -40px;
+      background: conic-gradient(from 180deg, rgba(214,179,107,.22), transparent 20%, rgba(241,210,142,.18), transparent 70%, rgba(214,179,107,.18));
+      filter: blur(14px);
+      opacity: .35;
+      animation: spin 14s linear infinite;
+    }
+    @keyframes spin{ from{ transform: rotate(0deg);} to{ transform: rotate(360deg);} }
+
+    .work-body{ padding: 18px; }
+    .work-meta{ display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .tag{
+      font-size: 11px;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      padding: 6px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(6,6,10,.45);
+      color: rgba(242,242,246,.78);
+    }
+    .work-body h3{ margin: 0 0 8px; font-size: 18px; }
+    .work-body p{ margin: 0 0 14px; color: var(--muted); line-height: 1.65; font-size: 14px; }
+    .work-actions{ display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    .link{
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(214,179,107,.25);
+      background: rgba(214,179,107,.09);
+      color: rgba(242,242,246,.92);
+      transition: transform .25s ease, background .25s ease, border-color .25s ease;
+    }
+    .link:hover{
+      transform: translateY(-1px);
+      border-color: rgba(241,210,142,.70);
+      background: rgba(241,210,142,.12);
+    }
+
+    .quote{ padding: 18px; }
+    .quote .stars{ letter-spacing: .18em; color: rgba(241,210,142,.92); font-size: 12px; margin-bottom: 10px; }
+    .quote p{ margin: 0 0 12px; color: rgba(242,242,246,.86); line-height: 1.7; font-size: 14px; }
+    .quote .by{ display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--muted2); font-size: 12px; }
+    .quote .by strong{ color: rgba(242,242,246,.84); font-weight: 600; }
+
+    .cta{
+      border-radius: var(--radius2);
+      border: 1px solid rgba(214,179,107,.22);
+      background: radial-gradient(1200px 420px at 30% 20%, rgba(241,210,142,.14), transparent 55%),
+                  linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      box-shadow: var(--shadow);
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 16px;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .cta::after{
+      content:"";
+      position: absolute;
+      inset: -1px;
+      border-radius: var(--radius2);
+      background: linear-gradient(90deg, transparent, rgba(214,179,107,.16), transparent);
+      opacity: .55;
+      transform: translateX(-70%);
+      animation: sweep 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes sweep{
+      0%, 100%{ transform: translateX(-70%); opacity:.25; }
+      50%{ transform: translateX(70%); opacity:.55; }
+    }
+
+    .cta h3{ margin: 0 0 8px; font-size: 20px; }
+    .cta p{ margin: 0; color: var(--muted); line-height: 1.65; font-size: 14px; }
+    .cta .ctabtns{ display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+
+    footer{
+      padding: 28px 0 42px;
+      color: var(--muted2);
+      font-size: 13px;
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+    .foot{
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .foot a{
+      color: rgba(242,242,246,.86);
+      border-bottom: 1px solid rgba(214,179,107,.22);
+    }
+
+    .reveal{
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .7s ease, transform .7s ease;
+      will-change: opacity, transform;
+    }
+    .reveal.show{ opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 920px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .showcase{ min-height: 320px; }
+      .grid.cols-3{ grid-template-columns: 1fr; }
+      .grid.cols-2{ grid-template-columns: 1fr; }
+      .cta{ grid-template-columns: 1fr; }
+      .cta .ctabtns{ justify-content: flex-start; }
+      .navlinks{ display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      *{ animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .reveal{ opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="orbs" aria-hidden="true">
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+  </div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#top" aria-label="Praetor Home">
+          <strong>PRAETOR</strong>
+          <span>Luxury Web Design Studio</span>
+        </a>
+
+        <nav class="navlinks" aria-label="Primary navigation">
+          <a href="#work">Projects</a>
+          <a href="#services">Services</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="navcta">
+          <a class="btn" href="https://www.instagram.com/praetor.dept/" target="_blank" rel="noopener">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7.5 2.75h9A4.75 4.75 0 0 1 21.25 7.5v9A4.75 4.75 0 0 1 16.5 21.25h-9A4.75 4.75 0 0 1 2.75 16.5v-9A4.75 4.75 0 0 1 7.5 2.75Z" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M12 16.25A4.25 4.25 0 1 0 12 7.75a4.25 4.25 0 0 0 0 8.5Z" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M17 7.25h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            Instagram
+          </a>
+
+          <a class="btn gold" href="https://www.fiverr.com/s/xX9031l" target="_blank" rel="noopener">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2l1.6 6.1L20 9.7l-6.4 1.6L12 18l-1.6-6.7L4 9.7l6.4-1.6L12 2Z" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            </span>
+            Hire on Fiverr
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="reveal">
+            <div class="kicker">
+              <span class="dot" aria-hidden="true"></span>
+              Luxury · Animated · Conversion-focused
+            </div>
+
+            <h1>
+              PRAETOR builds <span class="goldtext">premium</span> websites
+              that look expensive—and feel alive.
+            </h1>
+
+            <p class="lead">
+              Web designer agency crafting high-end, animated websites for companies that want a strong first impression
+              and higher conversions. No forms—just direct contact via Instagram or Fiverr.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn gold" href="#work">
+                View Projects
+                <span class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7 17L17 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M9 7h8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </a>
+
+              <a class="btn" href="https://www.instagram.com/praetor.dept/" target="_blank" rel="noopener">
+                DM on Instagram
+              </a>
+
+              <a class="btn" href="https://www.fiverr.com/s/xX9031l" target="_blank" rel="noopener">
+                Order on Fiverr
+              </a>
+            </div>
+
+            <div class="mini">
+              <div><strong>Email:</strong> praetordept@gmail.com</div>
+              <div><strong>IG:</strong> @praetor.dept</div>
+            </div>
+          </div>
+
+          <aside class="showcase reveal" aria-label="Highlights">
+            <div class="showcase-inner">
+              <div class="badge">
+                <span class="spark" aria-hidden="true"></span>
+                Signature Experience
+              </div>
+
+              <div style="margin-top:6px; color: rgba(242,242,246,.92); font-weight:650; font-size:18px;">
+                Luxury motion, clean typography, premium feel.
+              </div>
+              <div style="color: var(--muted); line-height:1.7; font-size:14px; max-width: 52ch;">
+                Your brand deserves more than a template. I combine strong design systems,
+                subtle motion, and strategic layout to guide attention and drive action.
+              </div>
+
+              <div class="statgrid" role="list">
+                <div class="stat" role="listitem">
+                  <b>High-end</b>
+                  <span>Visual Identity</span>
+                </div>
+                <div class="stat" role="listitem">
+                  <b>Animated</b>
+                  <span>Micro-interactions</span>
+                </div>
+                <div class="stat" role="listitem">
+                  <b>Fast</b>
+                  <span>Optimized UX</span>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top: 6px;">
+                <span class="tag">Web Design</span>
+                <span class="tag">E-commerce</span>
+                <span class="tag">Landing Pages</span>
+                <span class="tag">Motion</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="reveal">Projects</h2>
+            <div class="divider"></div>
+          </div>
+          <p class="reveal">
+            A premium selection of builds designed for trust, clarity, and conversion.
+          </p>
+        </div>
+
+        <div class="grid cols-2">
+          <!-- 1) TitanLuxe -->
+          <article class="card work-card reveal">
+            <div class="work-cover" aria-hidden="true"></div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="tag">E-commerce</span>
+                <span class="tag">Luxury</span>
+                <span class="tag">Accessories</span>
+              </div>
+              <h3>TitanLuxe — Men’s Luxury Accessories</h3>
+              <p>
+                A refined e-shop experience with premium spacing, bold hierarchy, and a confident luxury tone built for conversions.
+              </p>
+              <div class="work-actions">
+                <a class="link" href="https://dev-titan-luxe.pantheonsite.io/" target="_blank" rel="noopener">
+                  Open Project
+                  <span class="icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M7 17L17 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                      <path d="M9 7h8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                </a>
+                <a class="btn" href="https://www.instagram.com/praetor.dept/" target="_blank" rel="noopener">Ask via IG</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2) GymRats -->
+          <article class="card work-card reveal">
+            <div class="work-cover" aria-hidden="true"></div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="tag">E-commerce</span>
+                <span class="tag">Fitness</span>
+                <span class="tag">Apparel</span>
+              </div>
+              <h3>GymRats — Gym Accessories & Clothing</h3>
+              <p>
+                A bold, energetic store layout with clean product sections and fast navigation designed to keep users moving to checkout.
+              </p>
+              <div class="work-actions">
+                <a class="link" href="https://dev-gym-rat.pantheonsite.io/" target="_blank" rel="noopener">
+                  Open Project
+                  <span class="icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M7 17L17 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                      <path d="M9 7h8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                </a>
+                <a class="btn" href="https://www.fiverr.com/s/xX9031l" target="_blank" rel="noopener">Order on Fiverr</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3) Urban Blade Barbershop -->
+          <article class="card work-card reveal">
+            <div class="work-cover" aria-hidden="true"></div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="tag">Barbershop</span>
+                <span class="tag">Luxury</span>
+                <span class="tag">Animated</span>
+              </div>
+              <h3>Urban Blade — Barbershop Website</h3>
+              <p>
+                A premium grooming vibe with dark-lux styling, smooth motion, and a clear structure that guides users to booking.
+              </p>
+              <div class="work-actions">
+                <a class="link" href="https://barbershop-kappa-azure.vercel.app/" target="_blank" rel="noopener">
+                  Open Project
+                  <span class="icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M7 17L17 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                      <path d="M9 7h8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                </a>
+                <a class="btn" href="https://www.instagram.com/praetor.dept/" target="_blank" rel="noopener">Ask via IG</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4) Arava Real Estate -->
+          <article class="card work-card reveal">
+            <div class="work-cover" aria-hidden="true"></div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="tag">Real Estate</span>
+                <span class="tag">Modern</span>
+                <span class="tag">Trust</span>
+              </div>
+              <h3>Arava — Real Estate Brand Website</h3>
+              <p>
+                Clean, high-trust design with premium spacing and smooth motion that feels expensive without being distracting.
+              </p>
+              <div class="work-actions">
+                <a class="link" href="https://arava-two.vercel.app/" target="_blank" rel="noopener">
+                  Open Project
+                  <span class="icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M7 17L17 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                      <path d="M9 7h8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                </a>
+                <a class="btn" href="https://www.fiverr.com/s/xX9031l" target="_blank" rel="noopener">Order on Fiverr</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="reveal">Services</h2>
+            <div class="divider"></div>
+          </div>
+          <p class="reveal">
+            End-to-end design & build for companies that want a premium online presence.
+          </p>
+        </div>
+
+        <div class="grid cols-3">
+          <div class="card service reveal">
+            <div class="top">
+              <span class="pill">01</span>
+              <span class="tag">Luxury</span>
+            </div>
+            <h3>Web Design Systems</h3>
+            <p>
+              Clean typography, refined spacing, and a consistent visual system that makes your brand feel premium.
+            </p>
+          </div>
+
+          <div class="card service reveal">
+            <div class="top">
+              <span class="pill">02</span>
+              <span class="tag">Motion</span>
+            </div>
+            <h3>Animated UI</h3>
+            <p>
+              Subtle micro-interactions, scroll reveals, and transitions that elevate the experience—without slowing it down.
+            </p>
+          </div>
+
+          <div class="card service reveal">
+            <div class="top">
+              <span class="pill">03</span>
+              <span class="tag">Conversion</span>
+            </div>
+            <h3>Landing Pages</h3>
+            <p>
+              High-impact landing pages built to guide attention, build trust, and push clients to contact you fast.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="reveal">Testimonials</h2>
+            <div class="divider"></div>
+          </div>
+          <p class="reveal">Premium results. Real reactions.</p>
+        </div>
+
+        <div class="grid cols-3">
+          <div class="card quote reveal">
+            <div class="stars">★★★★★</div>
+            <p>“Praetor delivered a website that instantly feels premium. The animations are subtle but powerful—exactly what we wanted.”</p>
+            <div class="by"><strong>Andrei M.</strong><span>Founder · Grooming Studio</span></div>
+          </div>
+
+          <div class="card quote reveal">
+            <div class="stars">★★★★★</div>
+            <p>“Fast communication, high taste, and a design that looks expensive. Our conversions improved within the first week.”</p>
+            <div class="by"><strong>Elena S.</strong><span>Marketing · Real Estate</span></div>
+          </div>
+
+          <div class="card quote reveal">
+            <div class="stars">★★★★★</div>
+            <p>“The layout is so clean and confident. Every section guides the user naturally. Strongly recommended.”</p>
+            <div class="by"><strong>David K.</strong><span>CEO · Services</span></div>
+          </div>
+
+          <div class="card quote reveal">
+            <div class="stars">★★★★★</div>
+            <p>“Luxury aesthetic, modern motion, and great attention to detail. Exactly the vibe we needed for our brand.”</p>
+            <div class="by"><strong>Maria P.</strong><span>Owner · Boutique</span></div>
+          </div>
+
+          <div class="card quote reveal">
+            <div class="stars">★★★★★</div>
+            <p>“Praetor understood our direction from day one and executed it with precision. The final result is top-tier.”</p>
+            <div class="by"><strong>Omar N.</strong><span>Co-founder · Agency</span></div>
+          </div>
+
+          <div class="card quote reveal">
+            <div class="stars">★★★★★</div>
+            <p>“The site feels premium, loads fast, and looks amazing on mobile. Great work and very professional.”</p>
+            <div class="by"><strong>Sophia R.</strong><span>Operations · Company</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="cta reveal">
+          <div>
+            <h3>Ready to upgrade your brand presence?</h3>
+            <p>
+              I don’t use contact forms. If you want a luxury, animated website for your company,
+              message me directly via Instagram or place an order on Fiverr.
+            </p>
+            <div style="margin-top: 12px; color: var(--muted2); font-size: 13px;">
+              <strong style="color: rgba(242,242,246,.86);">Email:</strong> praetordept@gmail.com
+            </div>
+          </div>
+
+          <div class="ctabtns">
+            <a class="btn gold" href="https://www.instagram.com/praetor.dept/" target="_blank" rel="noopener">
+              DM on Instagram
+            </a>
+            <a class="btn" href="https://www.fiverr.com/s/xX9031l" target="_blank" rel="noopener">
+              Hire on Fiverr
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="foot">
+          <div>
+            <div style="letter-spacing:.18em; text-transform:uppercase; color: rgba(242,242,246,.82); font-weight:700; font-size:12px;">
+              PRAETOR
+            </div>
+            <div style="margin-top:6px;">
+              Luxury Web Design Studio
+            </div>
+          </div>
+
+          <div style="display:flex; gap:14px; flex-wrap:wrap;">
+            <a href="https://www.instagram.com/praetor.dept/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.fiverr.com/s/xX9031l" target="_blank" rel="noopener">Fiverr</a>
+            <a href="mailto:praetordept@gmail.com">Email</a>
+          </div>
+        </div>
+
+        <div style="margin-top:16px; color: rgba(242,242,246,.45);">
+          © <span id="year"></span> Praetor. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const reveals = document.querySelectorAll(".reveal");
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.classList.add("show");
+          io.unobserve(e.target);
+        }
+      }
+    }, { threshold: 0.12 });
+
+    reveals.forEach(el => io.observe(el));
+
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("a[href^='#']");
+      if (!a) return;
+      const id = a.getAttribute("href");
+      if (!id || id === "#") return;
+
+      const target = document.querySelector(id);
+      if (!target) return;
+
+      e.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  </script>
+</body>
+</html>
